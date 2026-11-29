@@ -3,6 +3,11 @@ name: tests
 on:
   push:
   pull_request:
+  # Commits pushed with the daily workflow's token do not start "push" workflows,
+  # so the tests also run after each daily run.
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
 
 jobs:
   pytest:
