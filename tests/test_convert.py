@@ -38,6 +38,12 @@ def test_a_value_the_source_does_not_report_is_empty():
     assert rows[1]["lowest_price"] is None and rows[1]["have"] is None and rows[1]["item"] == ITEMS[1].name
 
 
+def test_year_zero_means_unknown_and_is_left_empty():
+    doc = {"items": [entry(ITEMS[0])]}
+    doc["items"][0]["release"]["year"] = 0
+    assert sources.convert_discogs(doc)[0]["year"] is None
+
+
 def test_cover_falls_back_to_the_first_image_and_may_be_empty():
     doc = {"items": [entry(ITEMS[0]), entry(ITEMS[1])]}
     del doc["items"][0]["release"]["thumb"]

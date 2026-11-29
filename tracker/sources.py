@@ -110,7 +110,7 @@ def convert_discogs(payload: dict) -> list[dict]:
             "item": item.name,
             "artist": item.artist,
             "album": item.album,
-            "year": _number(release.get("year")),
+            "year": _number(release.get("year")) or None,          # Discogs sends 0 for "unknown"
             "genre": genres[0] if genres else None,
             "format": ", ".join([formats[0].get("name", "")] + list(formats[0].get("descriptions") or [])).strip(", ") or None,
             "country": release.get("country"),
