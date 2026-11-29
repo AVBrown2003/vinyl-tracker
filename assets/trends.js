@@ -127,7 +127,7 @@ function renderFindings(t, win) {
     out.push(section(
       `Only ${few.num_for_sale} ${few.num_for_sale === 1 ? "copy" : "copies"} of ${L(few.item)} ${few.num_for_sale === 1 ? "is" : "are"} for sale, against ${many.num_for_sale} of ${L(many.item)}`,
       `Across the ${t.stock.length} records there are ${sum(t.stock.map(r => r.num_for_sale)).toLocaleString("en-US")} copies for sale in total, an average of ` +
-      `${(sum(t.stock.map(r => r.num_for_sale)) / t.stock.length).toFixed(0)} per record (median ${median(t.stock.map(r => r.num_for_sale)).toFixed(0)}).`,
+      `${(sum(t.stock.map(r => r.num_for_sale)) / t.stock.length).toFixed(0)} per record (median ${median(t.stock.map(r => r.num_for_sale)).toLocaleString("en-US", { maximumFractionDigits: 1 })}).`,
       "num_for_sale of every record on the latest day in history.csv; the chart shows the ten scarcest." + latestNote,
       hbars(t.stock.slice(0, 10).map(r => ({ label: r.item, value: r.num_for_sale })), v => String(v), "#17161a")));
   }

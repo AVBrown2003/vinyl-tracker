@@ -9,10 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="assets/style.css?v=22">
-<script src="assets/common.js?v=22" defer></script>
-<script src="assets/today.js?v=22" defer></script>
-<script src="assets/music.js?v=22" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=23">
+<script src="assets/common.js?v=23" defer></script>
+<script src="assets/today.js?v=23" defer></script>
+<script src="assets/music.js?v=23" defer></script>
 </head>
 <body>
 <header class="hero"><div class="wrap">
@@ -54,10 +54,10 @@
   <h2>Latest values</h2>
   <p class="note" id="latest-note"></p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Record</th><th class="num">Lowest price</th><th class="num">Change</th><th class="num">Copies for sale</th><th class="num">Have</th><th class="num">Want</th><th class="num">Rating</th></tr></thead>
+    <thead><tr><th>Record</th><th class="num">Lowest price</th><th class="num">Change</th><th class="num">Copies for sale</th><th class="num">Have</th><th class="num">Want</th><th class="num">Rating</th><th class="num">Votes</th></tr></thead>
     <tbody id="latest"></tbody>
   </table></div>
-  <p class="note">Change is the move in the lowest asking price since the previous run. Prices are in US dollars, from the Discogs marketplace.</p>
+  <p class="note">Change is the percent move in the lowest asking price since the previous run. The small number under each other value is how much it changed since then. Prices are in US dollars, from the Discogs marketplace.</p>
 </main>
 <footer>Data from the public Discogs database API. Updated once a day by GitHub Actions.</footer>
 </body>

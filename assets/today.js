@@ -39,6 +39,13 @@
 
     el("latest-note").textContent = `Values from the run on ${latest}.`;
     const today = rows.filter(r => r.date === latest).sort((a, b) => (b.lowest_price ?? -1) - (a.lowest_price ?? -1));
+    // a value with its change since the previous run underneath ("-" when either day has no value)
+    const cell = (r, old, col) => {
+      const d = old && old[col] !== null && r[col] !== null ? Math.round((r[col] - old[col]) * 100) / 100 : null;
+      const cls = !d ? "flat" : d > 0 ? "up" : "down";
+      const text = d === null ? "-" : (d > 0 ? "+" : "") + (col === "rating" ? d.toFixed(2) : d.toLocaleString("en-US"));
+      return `<td class="num">${fmtVal(col, r[col])}<div class="delta ${cls}">${text}</div></td>`;
+    };
     el("latest").innerHTML = today.map(r => {
       const old = diff.before.get(r.item_id);
       const pct = old ? pctChange(old.lowest_price, r.lowest_price) : null;
@@ -46,8 +53,7 @@
       return `<tr><td class="name"><div class="itemcell">${sleeve(r)}<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.item)}</a>` +
         `<button type="button" class="play" data-play="${esc(r.item_id)}" title="Play this album's most popular song" aria-label="Play a song from ${esc(r.item)}">&#9654;</button></div></td>` +
         `<td class="num">${fmtVal("lowest_price", r.lowest_price)}</td><td class="num ${cls}">${fmtPct(pct)}</td>` +
-        `<td class="num">${fmtVal("num_for_sale", r.num_for_sale)}</td><td class="num">${fmtVal("have", r.have)}</td>` +
-        `<td class="num">${fmtVal("want", r.want)}</td><td class="num">${fmtVal("rating", r.rating)}</td></tr>`;
+        ["num_for_sale", "have", "want", "rating", "rating_votes"].map(c => cell(r, old, c)).join("") + "</tr>";
     }).join("");
   } catch (err) { showError(err); }
 };
