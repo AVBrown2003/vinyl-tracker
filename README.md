@@ -51,7 +51,7 @@ One row per record per day, sorted by `date`, then `item_id`. Dates are UTC date
 | `currency` | currency of `lowest_price` | text, `USD` |
 | `artist` | artist | text |
 | `album` | album title | text |
-| `year` | release year of the tracked pressing | year |
+| `year` | release year of the tracked pressing (empty when Discogs does not know it) | year |
 | `genre` | first genre Discogs lists | text |
 | `format` | format of the pressing, such as "Vinyl, LP, Album, Limited Edition" | text |
 | `country` | country of the pressing | text |
@@ -81,7 +81,7 @@ uv run python -m tracker.build
 
 Three pages that load `data/status.json` and `data/history.csv` in the browser and compute everything there:
 
-- **Today** (`index.html`): time of the last run, status of the source, the counts, the latest values of every record with its price change since the previous run, and the five biggest moves, and the record **rising fastest in popularity** for each period (see below).
+- **Today** (`index.html`): time of the last run, status of the source, the counts, the latest values of every record with the change in each since the previous run, and the five biggest moves, and the record **rising fastest in popularity** for each period (see below).
 - **Browse** (`browse.html`): the latest values of every record, filters (artist, genre, decade, highest price), a search box for names, sorting by every numeric column up and down (click a heading), and a star on every record that saves it to a shortlist kept in the browser.
 - **Trends** (`trends.html`): a time control and a chart of any value over the days with a control to pick records, and seven sections whose headings state a finding (price change since the first run, the biggest one-day move, the popularity gain, the price spread, collector demand, scarcity, ratings). Each gives the numbers and how they are computed from the history file, with a chart. All numbers are computed in the browser from `history.csv`. The **window** buttons (Daily = the latest run against the previous run, Weekly = the last 7 days, Monthly = the last 30 days, Yearly = the last 365 days, Decade = the last 10 years, All time) decide which dates every finding and the chart use, counted back from the latest date in the history; the findings about the latest day (price spread, demand, scarcity, ratings) always use the latest day. **Group the chart by** day, month, year or decade draws one point per period, each the average of the days in it.
 
@@ -105,7 +105,7 @@ The site is installable (`manifest.webmanifest`, `sw.js`). Online it loads fresh
 
 | File | What it does |
 |---|---|
-| `tracker/items.py` | the 26 tracked records and their Discogs release ids |
+| `tracker/items.py` | the 100 tracked records and their Discogs release ids |
 | `tracker/sources.py` | the Discogs source: the calls, and conversion to the common columns |
 | `tracker/build.py` | builds `data/history.csv` from the raw files |
 | `tracker/moves.py` | the move rule, and which records appeared or disappeared |
@@ -118,7 +118,7 @@ The site is installable (`manifest.webmanifest`, `sw.js`). Online it loads fresh
 | `tests/test_music.py` | tests the song and video matching |
 | `tests/test_pipeline.py` | tests the status file, the issue text and issue handling |
 | `.github/workflows/daily.yml` | daily schedule: runs the pipeline and commits `data/` |
-| `.github/workflows/tests.yml` | runs pytest on every push |
+| `.github/workflows/tests.yml` | runs pytest on every push and after each daily run |
 | `index.html`, `browse.html`, `trends.html` | the three pages |
 | `assets/style.css` | shared look (one navigation bar, fonts, colors) |
 | `assets/common.js` | navigation bar, data loading, CSV parser, the move rule |
